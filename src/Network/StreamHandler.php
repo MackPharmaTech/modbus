@@ -60,7 +60,10 @@ trait StreamHandler
                      * or anything larger you would find this approach not working as expected.
                      */
                     $data = fread($stream, 2048); // read max 2048 bytes
-                    if (!empty($data)) {
+                    if ($data === false) {
+                        throw new IOException("Failed to read from stream {$streamId}");
+                    }
+                    if (strlen($data) > 0) {
                         if ($logger) {
                             $logger->debug("Stream {$streamId} @ index: {$index} received data: ", unpack('H*', $data));
                         }

@@ -177,7 +177,7 @@ if ($ping_result === 0) {
 				//echo "connected"; echo '<br>';
 				$CheckCon=1;
 				}catch(Throwable $exception){
-					$exception->getTraceAsString();
+					error_log('Modbus connection error [IP:' . ($ip ?? 'unknown') . ']: ' . $exception->getMessage());
 					$CheckCon=NULL;
 					}
 				finally{
@@ -206,6 +206,7 @@ if ($ping_result === 0) {
 					}
 					
 				} catch (Throwable $exception) {
+					error_log('Modbus error [IP:' . ($ip ?? 'unknown') . ']: ' . $exception->getMessage());
 					$PrintPF = null;
 				}
 			
@@ -220,6 +221,7 @@ if ($ping_result === 0) {
 					$result3[$address] = $word->getInt16();
 				}
 				} catch (Throwable $exception) {
+					error_log('Modbus error [IP:' . ($ip ?? 'unknown') . ']: ' . $exception->getMessage());
 					$result3 = null;
 					
 				} finally {
@@ -298,6 +300,7 @@ if ($ping_result === 0) {
 							$SecondRetriveCountMaster=$word->getUInt16();
 						}
 					} catch (Throwable $exception) {
+						error_log('Modbus error [IP:' . ($ip ?? 'unknown') . ']: ' . $exception->getMessage());
 						
 						$SecondRetriveCountMaster = null;
 						}
@@ -325,6 +328,7 @@ if ($ping_result === 0) {
 									 $TotalRetriveCountMasterMain=$word->getUInt16();
 								}
 							} catch (Throwable $exception) {
+								error_log('Modbus error [IP:' . ($ip ?? 'unknown') . ']: ' . $exception->getMessage());
 								//$FRP=242;
 								$TotalRetriveCountMasterMain = null;
 								}
@@ -363,6 +367,7 @@ if ($ping_result === 0) {
 									$TotalRetriveCounterRecord=$word->getUInt16();
 								}
 							} catch (Throwable $exception) {
+								error_log('Modbus error [IP:' . ($ip ?? 'unknown') . ']: ' . $exception->getMessage());
 								$FRP=242;
 								$TotalRetriveCounterRecord = null;
 								}
@@ -400,7 +405,7 @@ if ($ping_result === 0) {
 							//echo "connected"; echo '<br>';
 							$CheckCon=1;
 							}catch(Throwable $exception){
-								$exception->getTraceAsString();
+								error_log('Modbus connection error [IP:' . ($ip ?? 'unknown') . ']: ' . $exception->getMessage());
 								$CheckCon=NULL;
 								}
 							finally{
@@ -425,6 +430,7 @@ if ($ping_result === 0) {
 										$TotalRetriveCount=$word->getUInt16();
 									}
 								} catch (Throwable $exception) {
+									error_log('Modbus error [IP:' . ($ip ?? 'unknown') . ']: ' . $exception->getMessage());
 									$FRP=242;
 									$TotalRetriveCount = null;
 									}
@@ -439,7 +445,7 @@ if ($ping_result === 0) {
 									$connection->connect()->sendAndReceive($packetRetriveMaster);	
 								}catch(Throwable $exception)
 								{
-									//echo 'connection failed';
+									error_log('Modbus write error [IP:' . ($ip ?? 'unknown') . ']: ' . $exception->getMessage());
 								}
 								
 								$packet = new ReadHoldingRegistersRequest(0, 10, $unitId);
@@ -453,6 +459,7 @@ if ($ping_result === 0) {
 										$MasterFRresult[$address] = $word->getInt16(); // Take All master first recepi data in array
 									}
 									} catch (Throwable $exception) {
+										error_log('Modbus error [IP:' . ($ip ?? 'unknown') . ']: ' . $exception->getMessage());
 										$MasterFRresult = null;
 									} 
 								$MasterFRdate=$MasterFRresult[0].'-'.$MasterFRresult[1].'-'.$MasterFRresult[2].' '.$MasterFRresult[3].':'.$MasterFRresult[4].':'.$MasterFRresult[5];
@@ -516,6 +523,7 @@ if ($ping_result === 0) {
 										}
 										
 									} catch (Throwable $exception) {
+										error_log('Modbus error [IP:' . ($ip ?? 'unknown') . ']: ' . $exception->getMessage());
 										$resultFRM1 = null;
 										} 
 									$countR1=$resultFRM1;
@@ -552,6 +560,7 @@ if ($ping_result === 0) {
 									 $TotalRetriveCountMasterMain=$word->getUInt16();
 								}
 							} catch (Throwable $exception) {
+								error_log('Modbus error [IP:' . ($ip ?? 'unknown') . ']: ' . $exception->getMessage());
 								//$FRP=242;
 								$TotalRetriveCountMasterMain = null;
 								}
@@ -574,7 +583,7 @@ if ($ping_result === 0) {
 							//echo "connected"; echo '<br>';
 							$CheckCon=1;
 							}catch(Throwable $exception){
-								$exception->getTraceAsString();
+								error_log('Modbus connection error [IP:' . ($ip ?? 'unknown') . ']: ' . $exception->getMessage());
 								$CheckCon=NULL;
 								}
 							finally{
@@ -604,6 +613,7 @@ if ($ping_result === 0) {
 									$TotalRetriveCount1=$word->getUInt16();
 								}
 							} catch (Throwable $exception) {
+								error_log('Modbus error [IP:' . ($ip ?? 'unknown') . ']: ' . $exception->getMessage());
 								$SRM=242;
 								$TotalRetriveCount1 = null;
 								}
@@ -615,7 +625,9 @@ if ($ping_result === 0) {
 								$packetRetriveMaster = new WriteSingleRegisterRequest(362, $MasterSRRetrive,$unitId);//Master First Recepi Retrive count write
 							$connection->connect()->sendAndReceive($packetRetriveMaster);	
 							}catch(Throwable $exception)
-							{}
+							{
+								error_log('Modbus write error [IP:' . ($ip ?? 'unknown') . ']: ' . $exception->getMessage());
+							}
 							
 							$packet = new ReadHoldingRegistersRequest(14, 10, $unitId);
 							$MasterSRresult = [];
@@ -628,6 +640,7 @@ if ($ping_result === 0) {
 									$MasterSRresult[$address] = $word->getInt16(); // Take All master first recepi data in array
 								}
 								} catch (Throwable $exception) {
+									error_log('Modbus error [IP:' . ($ip ?? 'unknown') . ']: ' . $exception->getMessage());
 									$MasterSRresult = null;
 								} 
 								$Master_SYear='';
@@ -686,6 +699,7 @@ if ($ping_result === 0) {
 									}
 									
 								} catch (Throwable $exception) {
+									error_log('Modbus error [IP:' . ($ip ?? 'unknown') . ']: ' . $exception->getMessage());
 									$resultSRM1 = null;
 									} 
 								$countR1=$resultSRM1;
@@ -737,6 +751,7 @@ if ($ping_result === 0) {
 						$resultFRSCM[$address] = $word->getInt16();
 						}
 					} catch (Throwable $exception) {
+						error_log('Modbus error [IP:' . ($ip ?? 'unknown') . ']: ' . $exception->getMessage());
 						$resultFRSCM = null;
 						} finally {
 					   // $connection->close();
@@ -751,6 +766,7 @@ if ($ping_result === 0) {
 						$resultSRSCM[$address] = $word->getInt16();
 						}
 					} catch (Throwable $exception) {
+						error_log('Modbus error [IP:' . ($ip ?? 'unknown') . ']: ' . $exception->getMessage());
 						$resultSRSCM = null;
 						} finally {
 					   // $connection->close();
@@ -795,6 +811,7 @@ if ($ping_result === 0) {
 									$resultFRSCM[$address] = $word->getInt16();
 									}
 								} catch (Throwable $exception) {
+									error_log('Modbus error [IP:' . ($ip ?? 'unknown') . ']: ' . $exception->getMessage());
 									$resultFRSCM = null;
 									} finally {
 								   // $connection->close();
@@ -809,6 +826,7 @@ if ($ping_result === 0) {
 									$resultSRSCM[$address] = $word->getInt16();
 									}
 								} catch (Throwable $exception) {
+									error_log('Modbus error [IP:' . ($ip ?? 'unknown') . ']: ' . $exception->getMessage());
 									$resultSRSCM = null;
 									} finally {
 								   // $connection->close();
@@ -821,7 +839,9 @@ if ($ping_result === 0) {
 									$FirstUpdate1="update coutner_record set StartCount1='0',StartCount2='0' where ip_add='".$ip."' and  Type='M'";
 									$FirstQuery1=mysqli_query($dbm,$FirstUpdate1);
 								}
-							} catch (Throwable $exception) { }
+							}catch(Throwable $exception){
+								error_log('Modbus error [IP:' . ($ip ?? 'unknown') . ']: ' . $exception->getMessage());
+							}
 					}
 				}
 			}
@@ -839,6 +859,7 @@ if ($ping_result === 0) {
 			$Scannerresult[$address] = ['int16' => $word->getUInt16()];
 			}
 			} catch (Throwable $exception) {
+			error_log('Modbus error [IP:' . ($ip ?? 'unknown') . ']: ' . $exception->getMessage());
 			$ScannerFRresult = null;
 			} 
 			 $ScannerTotalCount=$Scannerresult[364]['int16']; //Scanner Total Count
@@ -869,6 +890,7 @@ if ($ping_result === 0) {
 							$SecondRetriveCount=$word->getUInt16();
 						}
 					} catch (Throwable $exception) {
+						error_log('Modbus error [IP:' . ($ip ?? 'unknown') . ']: ' . $exception->getMessage());
 						
 						$SecondRetriveCount = null;
 						}
@@ -896,6 +918,7 @@ if ($ping_result === 0) {
 									$TotalRetriveCounterRecordScanner=$word->getUInt16();
 								}
 							} catch (Throwable $exception) {
+								error_log('Modbus error [IP:' . ($ip ?? 'unknown') . ']: ' . $exception->getMessage());
 								
 								$TotalRetriveCounterRecordScanner = null;
 								}
@@ -938,7 +961,7 @@ if ($ping_result === 0) {
 						//echo "connected"; echo '<br>';
 						$CheckCon=1;
 						}catch(Throwable $exception){
-							$exception->getTraceAsString();
+							error_log('Modbus connection error [IP:' . ($ip ?? 'unknown') . ']: ' . $exception->getMessage());
 							$CheckCon=NULL;
 							}
 						finally{
@@ -965,6 +988,7 @@ if ($ping_result === 0) {
 									$TotalRetriveCountSca=$word->getUInt16();
 								}
 							} catch (Throwable $exception) {
+								error_log('Modbus error [IP:' . ($ip ?? 'unknown') . ']: ' . $exception->getMessage());
 								$FRS=242;
 								$TotalRetriveCountSca = null;
 								}
@@ -976,7 +1000,9 @@ if ($ping_result === 0) {
 							try{
 								$packetFRScanner = new WriteSingleRegisterRequest(365,$ScannerFRRetrive,$unitId);
 							$connection->connect()->sendAndReceive($packetFRScanner);
-							}catch(Throwable $exception){}
+							}catch(Throwable $exception){
+								error_log('Modbus error [IP:' . ($ip ?? 'unknown') . ']: ' . $exception->getMessage());
+							}
 							
 							$packetFRScanner= new ReadHoldingRegistersRequest(78, 32, $unitId);
 							$ScannerFRresult = [];
@@ -988,6 +1014,7 @@ if ($ping_result === 0) {
 								$ScannerFRresult[$address] = $word->getInt16();
 								}
 							} catch (Throwable $exception) {
+								error_log('Modbus error [IP:' . ($ip ?? 'unknown') . ']: ' . $exception->getMessage());
 								
 									$ScannerFRresult = null;
 									}
@@ -1064,6 +1091,7 @@ if ($ping_result === 0) {
 									}
 								
 									} catch (Throwable $exception) {
+										error_log('Modbus error [IP:' . ($ip ?? 'unknown') . ']: ' . $exception->getMessage());
 										$resultFRSC = null;
 										}
 									
@@ -1079,7 +1107,9 @@ if ($ping_result === 0) {
 												$FirstUpdate="update coutner_record set StartCount1='".$MinusFirstRtriveBit."' where ip_add='".$ip."' and  Type='S'"; 
 												$FirstQuery=mysqli_query($dbm,$FirstUpdate);
 											}
-										}catch(Throwable $exception){}
+										}catch(Throwable $exception){
+											error_log('Modbus error [IP:' . ($ip ?? 'unknown') . ']: ' . $exception->getMessage());
+										}
 									break;*/
 							}
 						}
@@ -1100,6 +1130,7 @@ if ($ping_result === 0) {
 									$TotalRetriveCountScannerMain=$word->getUInt16();
 								}
 							} catch (Throwable $exception) {
+								error_log('Modbus error [IP:' . ($ip ?? 'unknown') . ']: ' . $exception->getMessage());
 								//$FRP=242;
 								$TotalRetriveCountScannerMain = null;
 								}
@@ -1122,7 +1153,7 @@ if ($ping_result === 0) {
 						//echo "connected"; echo '<br>';
 						$CheckCon=1;
 						}catch(Throwable $exception){
-							$exception->getTraceAsString();
+							error_log('Modbus connection error [IP:' . ($ip ?? 'unknown') . ']: ' . $exception->getMessage());
 							$CheckCon=NULL;
 							}
 						finally{
@@ -1151,6 +1182,7 @@ if ($ping_result === 0) {
 								$TotalRetriveCountSca1= $word->getInt16();
 								}
 							} catch (Throwable $exception) {
+								error_log('Modbus error [IP:' . ($ip ?? 'unknown') . ']: ' . $exception->getMessage());
 								$SRS=242;
 								$TotalRetriveCountSca1 = null;
 								}
@@ -1162,7 +1194,9 @@ if ($ping_result === 0) {
 							try{
 								$packetSRScanner = new WriteSingleRegisterRequest(366,$ScannerSRRetrive,$unitId);
 							$connection->connect()->sendAndReceive($packetSRScanner);
-							}catch(Throwable $exception){}
+							}catch(Throwable $exception){
+								error_log('Modbus error [IP:' . ($ip ?? 'unknown') . ']: ' . $exception->getMessage());
+							}
 							$packetFRScanner= new ReadHoldingRegistersRequest(110, 32, $unitId);
 							$ScannerSRresult = [];
 							try 
@@ -1173,6 +1207,7 @@ if ($ping_result === 0) {
 								$ScannerSRresult[$address] = $word->getInt16();
 								}
 							} catch (Throwable $exception) {
+								error_log('Modbus error [IP:' . ($ip ?? 'unknown') . ']: ' . $exception->getMessage());
 								$SRS=$ScannerSRCount;
 									$ScannerSRresult = null;
 									}
@@ -1234,6 +1269,7 @@ if ($ping_result === 0) {
 									}
 								
 									} catch (Throwable $exception) {
+										error_log('Modbus error [IP:' . ($ip ?? 'unknown') . ']: ' . $exception->getMessage());
 										$resultFRSC = null;
 										}
 									
@@ -1268,6 +1304,7 @@ if ($ping_result === 0) {
 				$Scannerresult[$address] = ['int16' => $word->getUInt16()];
 				}
 				} catch (Throwable $exception) {
+				error_log('Modbus error [IP:' . ($ip ?? 'unknown') . ']: ' . $exception->getMessage());
 				$ScannerFRresult = null;
 				} 
 				
@@ -1284,6 +1321,7 @@ if ($ping_result === 0) {
 						$resultFRSC1[$address] = $word->getInt16();
 						}
 					} catch (Throwable $exception) {
+						error_log('Modbus error [IP:' . ($ip ?? 'unknown') . ']: ' . $exception->getMessage());
 						$resultFRSC1 = null;
 						} finally {
 					   // $connection->close();
@@ -1300,6 +1338,7 @@ if ($ping_result === 0) {
 						$resultSRSC1[$address] = $word->getInt16();
 						}
 					} catch (Throwable $exception) {
+						error_log('Modbus error [IP:' . ($ip ?? 'unknown') . ']: ' . $exception->getMessage());
 						$resultSRSC1 = null;
 						} finally {
 					   // $connection->close();
@@ -1331,6 +1370,7 @@ if ($ping_result === 0) {
 							$Scannerresult[$address] = ['int16' => $word->getUInt16()];
 							}
 							} catch (Throwable $exception) {
+							error_log('Modbus error [IP:' . ($ip ?? 'unknown') . ']: ' . $exception->getMessage());
 							$ScannerFRresult = null;
 							} 
 							
@@ -1347,6 +1387,7 @@ if ($ping_result === 0) {
 									$resultFRSC1[$address] = $word->getInt16();
 									}
 								} catch (Throwable $exception) {
+									error_log('Modbus error [IP:' . ($ip ?? 'unknown') . ']: ' . $exception->getMessage());
 									$resultFRSC1 = null;
 									} finally {
 								   // $connection->close();
@@ -1363,6 +1404,7 @@ if ($ping_result === 0) {
 									$resultSRSC1[$address] = $word->getInt16();
 									}
 								} catch (Throwable $exception) {
+									error_log('Modbus error [IP:' . ($ip ?? 'unknown') . ']: ' . $exception->getMessage());
 									$resultSRSC1 = null;
 									} finally {
 								   // $connection->close();
@@ -1377,7 +1419,9 @@ if ($ping_result === 0) {
 								$FirstQuery1=mysqli_query($dbm,$FirstUpdate1);
 							}
 						}catch (Throwable $exception)
-						{}
+						{
+							error_log('Modbus error [IP:' . ($ip ?? 'unknown') . ']: ' . $exception->getMessage());
+						}
 					}
 				}
 			}
@@ -1400,6 +1444,7 @@ if ($ping_result === 0) {
 					$resultLUX[$address] = $word->getUInt16();
 					}
 				} catch (Throwable $exception) {
+					error_log('Modbus error [IP:' . ($ip ?? 'unknown') . ']: ' . $exception->getMessage());
 					$resultLUX = null;
 					} 
 					 $countMaLU=$resultLUX[244]; 
@@ -1422,7 +1467,7 @@ if ($ping_result === 0) {
 								//echo "connected"; echo '<br>';
 								$CheckCon=1;
 								}catch(Throwable $exception){
-									$exception->getTraceAsString();
+									error_log('Modbus connection error [IP:' . ($ip ?? 'unknown') . ']: ' . $exception->getMessage());
 									$CheckCon=NULL;
 									}
 								finally{
@@ -1439,7 +1484,9 @@ if ($ping_result === 0) {
 									$packet1 = new WriteSingleRegisterRequest(245, $LUFRRetrive,$unitId);
 									$connection->connect()->sendAndReceive($packet1);
 								}catch(Throwable $exception)
-								{}
+								{
+									error_log('Modbus write error [IP:' . ($ip ?? 'unknown') . ']: ' . $exception->getMessage());
+								}
 								
 								$packet = new ReadHoldingRegistersRequest(406, 22, $unitId);
 								$result = [];
@@ -1452,6 +1499,7 @@ if ($ping_result === 0) {
 										$result[$address] = $word->getInt16();
 									}
 									} catch (Throwable $exception) {
+										error_log('Modbus error [IP:' . ($ip ?? 'unknown') . ']: ' . $exception->getMessage());
 										$result = null;
 										$i2=$countMaLU;
 										
@@ -1493,7 +1541,9 @@ if ($ping_result === 0) {
 										$FirstUpdateLU1="update coutner_record set StartCount1='1' where ip_add='".$ip."' and  Type='L'"; 
 										$FirstQueryLU1=mysqli_query($dbm,$FirstUpdateLU1);
 										}catch(Throwable $exception)
-										{}
+										{
+											error_log('Modbus write error [IP:' . ($ip ?? 'unknown') . ']: ' . $exception->getMessage());
+										}
 										
 									}
 									else
@@ -1511,6 +1561,7 @@ if ($ping_result === 0) {
 											}
 										
 											} catch (Throwable $exception) {
+												error_log('Modbus error [IP:' . ($ip ?? 'unknown') . ']: ' . $exception->getMessage());
 												$resultFRSC = null;
 												}
 											
@@ -1529,7 +1580,9 @@ if ($ping_result === 0) {
 												}
 												
 											}
-											catch(Throwable $exception){}
+											catch(Throwable $exception){
+												error_log('Modbus error [IP:' . ($ip ?? 'unknown') . ']: ' . $exception->getMessage());
+											}
 											
 											break;
 									}
@@ -1566,6 +1619,7 @@ if ($ping_result === 0) {
 								$resultRetriveLUX[$address] = $word->getInt16();
 								}
 							} catch (Throwable $exception) {
+								error_log('Modbus error [IP:' . ($ip ?? 'unknown') . ']: ' . $exception->getMessage());
 								$resultRetriveLUX = null;
 								} finally {
 							   // $connection->close();
@@ -1582,7 +1636,9 @@ if ($ping_result === 0) {
 								$FirstUpdate1="update coutner_record set StartCount1='0',StartCount2='0' where ip_add='".$ip."' and  Type='L'";
 								$FirstQuery1=mysqli_query($dbm,$FirstUpdate1);
 							}catch(Throwable $exception)
-							{}
+							{
+								error_log('Modbus write error [IP:' . ($ip ?? 'unknown') . ']: ' . $exception->getMessage());
+							}
 						}
 					}
 			}
@@ -1601,7 +1657,7 @@ try{
 	//echo "connected"; echo '<br>';
 	$CheckCon=1;
 	}catch(Throwable $exception){
-		$exception->getTraceAsString();
+		error_log('Modbus connection error [IP:' . ($ip ?? 'unknown') . ']: ' . $exception->getMessage());
 		$CheckCon=NULL;
 		}
 	finally{
@@ -1735,7 +1791,7 @@ if(!empty($ser_row1))
 							//echo "connected"; echo '<br>';
 							$CheckCon=1;
 							}catch(Throwable $exception){
-								$exception->getTraceAsString();
+								error_log('Modbus connection error [IP:' . ($ip ?? 'unknown') . ']: ' . $exception->getMessage());
 								$CheckCon=NULL;
 								}
 							/*End Check Connection*/
@@ -1766,6 +1822,7 @@ if(!empty($ser_row1))
 									$resultCurrent[$address] = $word->getInt16();
 									}
 								} catch (Throwable $exception) {
+									error_log('Modbus error [IP:' . ($ip ?? 'unknown') . ']: ' . $exception->getMessage());
 									$resultCurrent = null;
 								} finally {
 								   // $connection->close();
@@ -1791,6 +1848,7 @@ if(!empty($ser_row1))
 									$result2[$address] = $word->getInt16();
 									}
 								} catch (Throwable $exception) {
+									error_log('Modbus error [IP:' . ($ip ?? 'unknown') . ']: ' . $exception->getMessage());
 									$result2 = null;
 								} finally {
 								   // $connection->close();
@@ -1816,6 +1874,7 @@ if(!empty($ser_row1))
 									$resultE[$address] = ['int16' => $word->getUInt16()];
 								}
 							} catch (Throwable $exception) {
+								error_log('Modbus error [IP:' . ($ip ?? 'unknown') . ']: ' . $exception->getMessage());
 								$resultE = null;
 								
 							} finally {
@@ -1839,7 +1898,7 @@ if(!empty($ser_row1))
 										//echo "connected"; echo '<br>';
 										$CheckCon=1;
 										}catch(Throwable $exception){
-											$exception->getTraceAsString();
+											error_log('Modbus connection error [IP:' . ($ip ?? 'unknown') . ']: ' . $exception->getMessage());
 											$CheckCon=NULL;
 											}
 										finally{
@@ -1863,7 +1922,9 @@ if(!empty($ser_row1))
 										try{
 										$connection->connect()->sendAndReceive($packet1);	
 										}catch(Throwable $exception)
-										{}
+										{
+											error_log('Modbus write error [IP:' . ($ip ?? 'unknown') . ']: ' . $exception->getMessage());
+										}
 										$FirstUpdate="update coutner_record set StartCount1='".$MasterFRRetrive."' where ip_add='".$ip."' and  Type='E'";
 												$FirstQuery=mysqli_query($dbe,$FirstUpdate);
 										
@@ -1878,6 +1939,7 @@ if(!empty($ser_row1))
 												$result[$address] = $word->getInt16();
 												}
 											} catch (Throwable $exception) {
+												error_log('Modbus error [IP:' . ($ip ?? 'unknown') . ']: ' . $exception->getMessage());
 												$result = null;
 												$eEvent=$countEv;
 											} finally {
@@ -2217,6 +2279,7 @@ if(!empty($ser_row1))
 										$resultE[$address] = ['int16' => $word->getUInt16()];
 									}
 								} catch (Throwable $exception) {
+									error_log('Modbus error [IP:' . ($ip ?? 'unknown') . ']: ' . $exception->getMessage());
 									$resultE = null;
 									
 								} finally {
@@ -2241,6 +2304,7 @@ if(!empty($ser_row1))
 									$resultE[$address] = ['int16' => $word->getUInt16()];
 								}
 							} catch (Throwable $exception) {
+								error_log('Modbus error [IP:' . ($ip ?? 'unknown') . ']: ' . $exception->getMessage());
 								$resultE = null;
 								
 							} finally {
@@ -2262,6 +2326,7 @@ if(!empty($ser_row1))
 								}
 							
 							} catch (Throwable $exception) {
+								error_log('Modbus error [IP:' . ($ip ?? 'unknown') . ']: ' . $exception->getMessage());
 								$resultERSC = null;
 								} finally {
 							   // $connection->close();
@@ -2275,7 +2340,9 @@ if(!empty($ser_row1))
 									try{
 									$binaryData = $connection->connect()->sendAndReceive($packet3);
 									}catch(Throwable $exception)
-									{}
+									{
+										error_log('Modbus write error [IP:' . ($ip ?? 'unknown') . ']: ' . $exception->getMessage());
+									}
 									/*$packet3 = new WriteSingleRegisterRequest(177, 0,$unitId);
 									try{
 									$binaryData = $connection->connect()->sendAndReceive($packet3);
@@ -2295,7 +2362,9 @@ if(!empty($ser_row1))
 									try{
 									$binaryData = $connection->connect()->sendAndReceive($packet3);
 									}catch(Throwable $exception)
-									{}
+									{
+										error_log('Modbus write error [IP:' . ($ip ?? 'unknown') . ']: ' . $exception->getMessage());
+									}
 									/*$packet3 = new WriteSingleRegisterRequest(177, 0,$unitId);
 									try{
 									$binaryData = $connection->connect()->sendAndReceive($packet3);
@@ -2389,6 +2458,7 @@ require __DIR__ . '/vendor/autoload.php';
 					$result3[$address] = $word->getInt16();
 				}
 				} catch (Exception $exception) {
+					error_log('Modbus error [IP:' . ($ip ?? 'unknown') . ']: ' . $exception->getMessage());
 					$result3 = null;
 					
 				} finally {

@@ -59,6 +59,7 @@ while(TRUE)
 					$result3[$address] = $word->getInt16();
 				}
 				} catch (Exception $exception) {
+					error_log('Modbus read error [IP:' . ($ip_add ?? 'unknown') . ']: ' . $exception->getMessage());
 					$result3 = null;
 					
 				} finally {

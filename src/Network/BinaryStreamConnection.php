@@ -98,7 +98,15 @@ class BinaryStreamConnection extends BinaryStreamConnectionProperties
             throw new IOException('Can not write - stream closed by the peer');
         }
 
-        fwrite($this->stream, $packet, strlen($packet));
+        $packetLength = strlen($packet);
+        $result = fwrite($this->stream, $packet, $packetLength);
+
+        if ($result === false) {
+            throw new IOException('Failed to write to stream');
+        }
+        if ($result !== $packetLength) {
+            throw new IOException("Failed to write complete packet: {$result}/{$packetLength} bytes written");
+        }
 
         if ($this->logger) {
             $this->logger->debug('Data sent', unpack('H*', $packet));
